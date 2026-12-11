@@ -20,7 +20,9 @@ public class XmlDocI18nTests
 
     [Theory]
     [InlineData("Devinno.Vision")]
+    [InlineData("Devinno.Vision.View")]
     [InlineData("Devinno.Vision.UI")]
+    [InlineData("Devinno.Vision.WinForms")]   // Windows 전용이라 이 프로젝트가 참조하지 않는다 — 솔루션을 빌드해야 XML 이 생긴다
     [InlineData("Devinno.Vision.FlashCap")]
     public void Korean_IntelliSense_matches_the_English_comments(string project)
     {

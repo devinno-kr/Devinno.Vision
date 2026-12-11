@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?><doc><assembly><name>Devinno.Vision.WinForms</name></assembly><members><member name="T:Devinno.Vision.WinForms.VisionViewControl" en-hash="eddc9e45f43dee01"><summary>
+             <see cref="T:Devinno.Vision.UI.DvVisionView" />를 WinForms 폼에 표시합니다. 이미지, 단계 상태에 따라 색이 정해지는 ROI 테두리, 오버레이, 판정과 경고,
+             그리고 티칭 중인 ROI(작업자가 마우스로 끕니다)를 그립니다. Devinno.Vision.UI의 <c>VisionView</c> 태그와 같은 그림을 그립니다.
+             </summary>
+             <remarks>
+             <see cref="P:Devinno.Vision.WinForms.VisionViewControl.View" />를 한 번 설정하고 어느 스레드에서든 <c>View.Show(...)</c>를 호출하면 컨트롤이 스스로 다시 그립니다.
+             <see cref="E:Devinno.Vision.UI.DvVisionView.RoiChanged" />는 UI 스레드에서 발생합니다.
+             </remarks>
+             <example>
+             <code>
+             var view = new DvVisionView();
+             form.Controls.Add(new VisionViewControl { Dock = DockStyle.Fill, View = view });
+            
+             using var img = await camera.Grab(ct);
+             using var r = await job.RunAsync(img, ct);
+             view.Show(r);          // 어느 스레드에서든 가능. 뷰가 자체 복사본을 보관하므로 r과 img를 해제해도 됩니다
+             </code>
+             </example></member><member name="P:Devinno.Vision.WinForms.VisionViewControl.View" en-hash="601f0d8a6c0bcce9"><summary>표시할 내용입니다. <see langword="null" />(기본값) = 빈 뷰.</summary></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.OnPaintSurface(SkiaSharp.Views.Desktop.SKPaintSurfaceEventArgs)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.OnMouseDown(System.Windows.Forms.MouseEventArgs)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.OnMouseMove(System.Windows.Forms.MouseEventArgs)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.OnMouseUp(System.Windows.Forms.MouseEventArgs)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.OnMouseCaptureChanged(System.EventArgs)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member><member name="M:Devinno.Vision.WinForms.VisionViewControl.Dispose(System.Boolean)" en-hash="ea9e8bfa2314d9ae"><inheritdoc /></member></members></doc>

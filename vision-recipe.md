@@ -81,7 +81,7 @@ if (r.State == VisionState.Ng)
 <a id="draw-overlays"></a>
 ### Drawing the overlays yourself
 
-`DvVisionView` (package Devinno.Vision.UI) shows a result on a Devinno.UI screen. Without it, for example to save an NG picture or to check a result while developing, draw the overlays with OpenCV. The points are already in the coordinates of `r.Image`.
+`DvVisionView` shows a result on a Devinno.UI screen (package Devinno.Vision.UI) or in a WinForms form (package Devinno.Vision.WinForms). Without it, for example to save an NG picture or to check a result while developing, draw the overlays with OpenCV. The points are already in the coordinates of `r.Image`.
 
 ```csharp
 using Devinno.Vision;

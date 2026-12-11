@@ -61,7 +61,8 @@ A job made by `recipe.CreateJob()` is an ordinary `VisionJob` holding the recipe
 | Images from a folder (replay, tests) | `FileCamera` |
 | An RTSP stream (IP camera, Studio's camera emulator) | `RtspCamera` |
 | A USB (UVC) camera | `FlashCapCamera` (package Devinno.Vision.FlashCap) |
-| Show a result on a Devinno.UI screen | `DvVisionView` (package Devinno.Vision.UI) |
+| Show a result on a Devinno.UI screen | `DvVisionView` + the `VisionView` tag (package Devinno.Vision.UI) |
+| Show a result in a WinForms form | `DvVisionView` + `VisionViewControl` (package Devinno.Vision.WinForms) |
 
 <a id="namespaces"></a>
 ### Namespaces
@@ -71,7 +72,8 @@ A job made by `recipe.CreateJob()` is an ordinary `VisionJob` holding the recipe
 | `Devinno.Vision` | `VisionRecipe`, `VisionJob` (all three), `VisionContext`, `VisionResult`, `VisionState`, `StepResult`, `StepState`, `VisionValue`, `VisionOverlay`, `VisionImage`, `VisionImageInfo`, `VisionRoi`, `VisionPose`, `VisionCalibration`, `VisionModel`, `VisionSetup`, `IVisionStep`, `AfterNg`, `StepRole`, `ReasonRun`, the toolkit (`Blob`, `BlobParams`, `Brightness`, `Edge`, `RoundModel`, `DiffModel`, `OnnxModel`, `AnomalyModel`, `DefectModel`), the cameras (`IVisionCamera`, `CameraTrigger`, `FileCamera`, `RtspCamera`) |
 | `Devinno.Vision.Recipes` | The recipe's data types: `CheckDef` and the check kinds (`BlobAlignCheck`, `BlobCountCheck`, `PixelCountCheck`, `BrightnessCheck`, `LengthCheck`, `OnnxCheck`), `GoodModel`, `GoodModelTraining`, `GoodModelProgress`, `GoodModelResult`, `TestSet`, `LabelRule`. An app that only loads and runs a recipe does not need this namespace |
 | `OpenCvSharp` | `Mat`, `Point2d`, `Rect`, `Rect2d`, `Size`, `Cv2` — points and boxes in the API are OpenCvSharp types |
-| `Devinno.Vision.UI` | `DvVisionView` |
+| `Devinno.Vision.UI` | `DvVisionView` (package Devinno.Vision.View), `VisionViewMarkup` (package Devinno.Vision.UI) |
+| `Devinno.Vision.WinForms` | `VisionViewControl` |
 | `Devinno.Vision.FlashCap` | `FlashCapCamera` |
 
 <a id="project-setup"></a>

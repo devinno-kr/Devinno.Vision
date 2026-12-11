@@ -38,6 +38,8 @@ public class AiDocsTests
         Assert.Contains("vision-jobs.md", docs);
         Assert.Contains("vision-toolkit.md", docs);
         Assert.Contains("src/Devinno.Vision.UI/llms.txt", docs);
+        Assert.Contains("src/Devinno.Vision.View/llms.txt", docs);
+        Assert.Contains("src/Devinno.Vision.WinForms/llms.txt", docs);
         Assert.Contains("src/Devinno.Vision.FlashCap/llms.txt", docs);
         // llms.txt 가 모든 페이지를 가리킨다
         var map = Text("llms.txt");

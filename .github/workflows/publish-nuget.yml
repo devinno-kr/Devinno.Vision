@@ -1,4 +1,4 @@
-# 태그(v1.2.3)를 올리면 테스트 → 패키지 3개(Devinno.Vision · Devinno.Vision.UI · Devinno.Vision.FlashCap)를 그 버전으로 만들어 nuget.org 에 게시한다.
+# 태그(v1.2.3)를 올리면 테스트 → 패키지 5개(Devinno.Vision · Devinno.Vision.View · Devinno.Vision.UI · Devinno.Vision.WinForms · Devinno.Vision.FlashCap)를 그 버전으로 만들어 nuget.org 에 게시한다.
 # Studio 는 다른 태그(studio-v1.2.3)로 따로 나간다 — release-studio.yml.
 # 게시는 nuget.org Trusted Publishing(OIDC) — 오래 가는 API 키를 저장하지 않고, 실행마다 1시간짜리 임시 키를 받는다.
 # 준비: ① nuget.org > 사용자 이름 > Trusted Publishing 에 정책 추가(Owner devinno-kr, Repository Devinno.Vision, Workflow File publish-nuget.yml)
@@ -40,7 +40,7 @@ jobs:
       - name: Pack
         shell: pwsh
         run: |
-          foreach ($p in 'Devinno.Vision', 'Devinno.Vision.UI', 'Devinno.Vision.FlashCap') {
+          foreach ($p in 'Devinno.Vision', 'Devinno.Vision.View', 'Devinno.Vision.UI', 'Devinno.Vision.WinForms', 'Devinno.Vision.FlashCap') {
             dotnet pack src/$p -c Release --no-build -p:Version=$env:VERSION -o out
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }
@@ -55,10 +55,10 @@ jobs:
       - name: Push to nuget.org
         shell: pwsh
         # 파일마다 push — Windows 의 dotnet nuget push 는 "out/*.nupkg"(슬래시) 와일드카드를 풀지 못한다("File does not exist")
-        # Devinno.Vision 을 먼저 올린다 (나머지 둘이 의존한다)
+        # 이름이 짧은 순서 = Devinno.Vision 이 먼저 (나머지가 의존한다)
         run: |
           $pkgs = Get-ChildItem out -Filter *.nupkg | Sort-Object { $_.Name.Length }
-          if ($pkgs.Count -ne 3) { throw "nupkg 가 3개가 아닙니다: $($pkgs.Name -join ', ')" }
+          if ($pkgs.Count -ne 5) { throw "nupkg 가 5개가 아닙니다: $($pkgs.Name -join ', ')" }
           foreach ($f in $pkgs) {
             dotnet nuget push $f.FullName --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

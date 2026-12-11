@@ -1,0 +1,32 @@
+# Devinno.Vision.WinForms {{VERSION}}
+
+> Result view for Devinno.Vision as a WinForms control: `VisionViewControl` shows a `DvVisionView` — a result (image, ROI borders colored by step state, overlays, judgment, disabled-step warning) or a plain image — and lets the operator drag a ROI with the mouse when teaching. It needs no Devinno.UI and draws the same picture as the `VisionView` tag of Devinno.Vision.UI.
+
+1. Devinno.Vision.WinForms.xml (`lib/net9.0-windows10.0.19041/` in the package; the same folder as this file in `.devinno/Devinno.Vision.WinForms/`): C# API reference for `VisionViewControl` — `View`.
+2. `DvVisionView` (what to show) is in the package Devinno.Vision.View, which this package brings: read `.devinno/Devinno.Vision.View/llms.txt`.
+3. How to inspect images is documented in the core package: read `.devinno/Devinno.Vision/llms.txt` (in the Devinno.Vision package: `docs/llms.txt`) first.
+
+Project setup:
+
+- The app must target `net9.0-windows10.0.19041.0` or later (`<TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>`, `<UseWindowsForms>true</UseWindowsForms>`). With the default `net9.0-windows` the package gives no assembly and the build fails with `VisionViewControl` not found.
+- Add the OpenCV native runtime as for any Devinno.Vision app (`OpenCvSharp4.runtime.win`).
+
+Use:
+
+```csharp
+using Devinno.Vision.UI;         // DvVisionView
+using Devinno.Vision.WinForms;   // VisionViewControl
+
+var view = new DvVisionView();
+form.Controls.Add(new VisionViewControl { Dock = DockStyle.Fill, View = view });
+
+using var img = await camera.Grab(ct);
+using var r = await job.RunAsync(img, ct);
+view.Show(r);          // any thread; the view keeps its own copy, so r and img can be disposed
+```
+
+- `VisionViewControl.View` is set in code; the control is not configured in the designer.
+- Teaching: `view.EditRoi = roi;` shows the rectangle with handles; `view.RoiChanged += r => ...;` gets the dragged ROI in image coordinates on the UI thread.
+- Colors are fixed (dark background, green / red / amber by state). Text uses the system font, and a font that has the characters when the system font does not (for example Korean check names on an English Windows).
+
+Nothing that is not in these files exists.

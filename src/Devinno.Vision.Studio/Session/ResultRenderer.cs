@@ -29,7 +29,7 @@ internal static class ResultRenderer
     private static ComponentRegistry CreateRegistry()
     {
         var r = new ComponentRegistry();
-        DvVisionView.Register(r);
+        VisionViewMarkup.Register(r);
         return r;
     }
 

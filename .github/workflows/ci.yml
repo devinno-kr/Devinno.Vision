@@ -27,7 +27,7 @@ jobs:
       - name: Pack
         shell: pwsh
         run: |
-          foreach ($p in 'Devinno.Vision', 'Devinno.Vision.UI', 'Devinno.Vision.FlashCap') {
+          foreach ($p in 'Devinno.Vision', 'Devinno.Vision.View', 'Devinno.Vision.UI', 'Devinno.Vision.WinForms', 'Devinno.Vision.FlashCap') {
             dotnet pack src/$p -c Release --no-build -o out
             if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           }

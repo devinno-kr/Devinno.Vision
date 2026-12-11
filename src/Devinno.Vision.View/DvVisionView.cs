@@ -5,7 +5,8 @@ namespace Devinno.Vision.UI;
 
 /// <summary>
 /// What a vision view shows: a result (image + overlays + judgment) or a plain image, and the ROI being taught.
-/// Keep one in the view model and bind it in markup: <c>&lt;VisionView source="{FrontView}"/&gt;</c> (register the tag once with <see cref="Register"/>).
+/// The screen is a separate package: on a Devinno.UI screen bind it in markup, <c>&lt;VisionView source="{FrontView}"/&gt;</c> (package Devinno.Vision.UI,
+/// register the tag once with <c>VisionViewMarkup.Register</c>); in a WinForms form set it as <c>VisionViewControl.View</c> (package Devinno.Vision.WinForms).
 /// </summary>
 /// <remarks>
 /// <para>The view keeps its own display copy (scaled-down BGRA), so the result and the frame can be disposed right after <see cref="Show(VisionResult)"/>.
@@ -16,9 +17,9 @@ namespace Devinno.Vision.UI;
 /// </remarks>
 /// <example>
 /// <code>
-/// // Once, before the app shows a page
+/// // Devinno.UI (package Devinno.Vision.UI). Once, before the app shows a page:
 /// var registry = new ComponentRegistry();
-/// DvVisionView.Register(registry);
+/// VisionViewMarkup.Register(registry);
 /// app.Registry = registry;
 ///
 /// // Markup of the page:  &lt;VisionView source="{FrontView}"/&gt;
@@ -37,9 +38,6 @@ namespace Devinno.Vision.UI;
 /// </example>
 public sealed class DvVisionView
 {
-    /// <summary>The markup tag registered by <see cref="Register"/>. (Devinno.UI reserves tags starting with "Dv" for built-in elements.)</summary>
-    public const string Tag = "VisionView";
-
     private readonly object _gate = new();
     private ViewSnapshot? _snapshot;
     private VisionRoi? _editRoi;
@@ -47,14 +45,6 @@ public sealed class DvVisionView
     private bool _showDisabledWarning = true;
     private string? _step;
     private string _disabledFormat = "Disabled steps ({0}): {1}";
-
-    /// <summary>Registers the <c>VisionView</c> markup tag.</summary>
-    /// <param name="registry">The app's component registry (set it as <c>app.Registry</c>).</param>
-    public static void Register(Devinno.UI.Components.ComponentRegistry registry)
-    {
-        ArgumentNullException.ThrowIfNull(registry);
-        registry.RegisterWidget<VisionViewWidget>(Tag);
-    }
 
     /// <summary>Largest side of the display copy in px (default 1600). Larger images are scaled down when shown.</summary>
     public int MaxDisplaySize { get; set; } = 1600;
@@ -120,6 +110,9 @@ public sealed class DvVisionView
 
     internal long Version => Interlocked.Read(ref _version);
 
+    // 보여 줄 것이 바뀌었다 (어느 스레드에서든). 화면이 받아서 다시 그리게 한다
+    internal event Action? Invalidated;
+
     // 그리는 동안 스냅샷을 잡는다 (교체 · 해제와 겹치지 않게)
     internal void Use(Action<ViewSnapshot?, VisionRoi?, bool, string> use)
     {
@@ -150,8 +143,6 @@ public sealed class DvVisionView
     private void Changed()
     {
         Interlocked.Increment(ref _version);
-        // 화면이 쉬고 있으면 깨운다 (어느 스레드에서든 됨). 앱이 아직 없으면 무시
-        try { Devinno.UI.App.DvApp.Current.Invalidate(); }
-        catch (InvalidOperationException) { }
+        Invalidated?.Invoke();
     }
 }

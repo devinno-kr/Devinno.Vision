@@ -18,7 +18,7 @@ public static class StudioApp
         ArgumentNullException.ThrowIfNull(session);
         ArgumentNullException.ThrowIfNull(dialogs);
         var registry = new ComponentRegistry();
-        DvVisionView.Register(registry);
+        VisionViewMarkup.Register(registry);
         var app = new DvApp { Theme = DvTheme.Dark, Registry = registry, Strings = Texts.Strings };   // 문구 · 언어 (Texts.cs)
         var status = new StatusBar();
         var edit = new EditPage(session, dialogs, status);

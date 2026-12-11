@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <!-- DvVisionView 는 0.1 에서 Devinno.Vision.UI 어셈블리에 있었다. 이름(네임스페이스 포함)을 그대로 두고 그쪽에서 전달(TypeForwardedTo)한다 -->
+    <RootNamespace>Devinno.Vision.UI</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1573</WarningsAsErrors>
+
+    <PackageId>Devinno.Vision.View</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>Devinno</Authors>
+    <Company>Devinno</Company>
+    <Description>The result view of Devinno.Vision without a UI toolkit: what to show (DvVisionView) and how it is drawn with SkiaSharp. Used through Devinno.Vision.UI (Devinno.UI screens) or Devinno.Vision.WinForms (WinForms forms).</Description>
+    <PackageTags>vision;inspection;machine-vision;skiasharp;industrial</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Devinno</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Devinno.Vision\Devinno.Vision.csproj" />
+    <!-- 그리기만 한다 (네이티브는 화면 쪽 패키지가 가져온다). Devinno.UI 가 쓰는 버전과 맞춘다 -->
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+  </ItemGroup>
+
+  <!-- 화면 어댑터 둘만 안쪽(그리기 · 끌기)을 쓴다 -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Devinno.Vision.UI" />
+    <InternalsVisibleTo Include="Devinno.Vision.WinForms" />
+  </ItemGroup>
+
+</Project>

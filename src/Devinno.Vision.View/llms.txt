@@ -1,0 +1,16 @@
+# Devinno.Vision.View {{VERSION}}
+
+> The result view of Devinno.Vision without a UI toolkit: `DvVisionView` holds what a view shows — a result (image, ROI borders colored by step state, overlays, judgment, disabled-step warning) or a plain image, and the ROI being taught. A screen package draws it: Devinno.Vision.UI (Devinno.UI screens) or Devinno.Vision.WinForms (WinForms forms). Reference one of those; this package comes with it.
+
+1. Devinno.Vision.View.xml (`lib/net9.0/` in the package; the same folder as this file in `.devinno/Devinno.Vision.View/`): C# API reference for `DvVisionView` — `Show(result)` / `Show(image)` / `Show(mat)`, `Clear`, `Step`, `ShowDisabledWarning`, `DisabledWarningFormat`, `MaxDisplaySize`, `EditRoi`, `RoiChanged`. Its namespace is `Devinno.Vision.UI`.
+2. How to inspect images is documented in the core package: read `.devinno/Devinno.Vision/llms.txt` (in the Devinno.Vision package: `docs/llms.txt`) first.
+
+Use:
+
+- Make one `DvVisionView` per view and give it to the screen: `<VisionView source="{FrontView}"/>` on a Devinno.UI screen, or `new VisionViewControl { View = view }` in a WinForms form.
+- Show from any thread: `view.Show(r);`. The view keeps its own display copy (scaled down to `MaxDisplaySize`), so the result and the frame can be disposed right after the call. `Clear()` empties it.
+- `Step = "step name"` shows that step's image (for example the binarized one) from the next `Show(result)`.
+- Teaching: set `EditRoi` while showing the base image; `RoiChanged` reports the dragged ROI in image coordinates (raised on the UI thread). A ROI with `Shape == None` lets the operator draw a new rectangle; an existing ROI can be moved (inside) and resized (corners), and a click outside it does nothing. Rotated ROIs can be moved but not resized.
+- This package has no screen of its own and no public drawing API.
+
+Nothing that is not in these files exists.

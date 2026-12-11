@@ -20,7 +20,9 @@ One image goes into one job (a list of steps) and comes out as one result: OK / 
 | Package | What it is |
 |---|---|
 | `Devinno.Vision` | The library: images, jobs, results, recipes, toolkit, camera interface, image-folder and RTSP cameras |
-| `Devinno.Vision.UI` | `DvVisionView`: shows a result (image, overlays, judgment) on a [Devinno.UI](https://github.com/devinno-kr/Devinno.UI) screen and lets the operator drag a ROI |
+| `Devinno.Vision.UI` | The `VisionView` markup tag: shows a result (image, overlays, judgment) on a [Devinno.UI](https://github.com/devinno-kr/Devinno.UI) screen and lets the operator drag a ROI |
+| `Devinno.Vision.WinForms` | `VisionViewControl`: the same view as a WinForms control, without Devinno.UI |
+| `Devinno.Vision.View` | `DvVisionView`: what a view shows. It comes with either of the two packages above |
 | `Devinno.Vision.FlashCap` | `FlashCapCamera`: USB (UVC) cameras, based on [FlashCap](https://github.com/kekyo/FlashCap) |
 
 Devinno.Vision.Studio is an app, not a package. It is in this repository (see [Studio](#studio)).
@@ -31,7 +33,7 @@ Devinno.Vision.Studio is an app, not a package. It is in this repository (see [S
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Devinno.Vision" Version="0.1.1" />
+  <PackageReference Include="Devinno.Vision" Version="0.2.0" />
   <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20261107" />
 </ItemGroup>
 ```
@@ -143,7 +145,9 @@ When a project that references Devinno.Vision is built, the package documents an
 | Path | Description |
 |---|---|
 | `src/Devinno.Vision` | Core library |
-| `src/Devinno.Vision.UI` | Result view for Devinno.UI (`DvVisionView`) |
+| `src/Devinno.Vision.View` | The shared part of the result view (`DvVisionView`, drawing) |
+| `src/Devinno.Vision.UI` | Result view for Devinno.UI (the `VisionView` tag) |
+| `src/Devinno.Vision.WinForms` | Result view for WinForms (`VisionViewControl`) |
 | `src/Devinno.Vision.FlashCap` | USB camera driver (`FlashCapCamera`) |
 | `src/Devinno.Vision.Studio` | Teaching tool (WinForms host, Devinno.UI screens, MCP server) |
 | `tests/` | xUnit tests for the library and for Studio |

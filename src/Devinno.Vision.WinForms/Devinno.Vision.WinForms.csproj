@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- SkiaSharp 의 WinForms 뷰(SKControl)가 이 TFM 만 준다 (Devinno.UI.WinForms 와 같다) -->
+    <TargetFramework>net9.0-windows10.0.19041.0</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>Devinno.Vision.WinForms</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1573</WarningsAsErrors>
+
+    <PackageId>Devinno.Vision.WinForms</PackageId>
+    <Version>0.2.0</Version>
+    <Authors>Devinno</Authors>
+    <Company>Devinno</Company>
+    <Description>Result view for Devinno.Vision as a WinForms control — image, overlays, judgment, disabled-step warning and ROI drag editing. No Devinno.UI needed.</Description>
+    <PackageTags>vision;inspection;machine-vision;winforms;control;industrial</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <Copyright>Copyright (c) 2026 Devinno</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Devinno.Vision.View\Devinno.Vision.View.csproj" />
+    <PackageReference Include="SkiaSharp.Views.WindowsForms" Version="3.119.4" />
+  </ItemGroup>
+
+</Project>

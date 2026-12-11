@@ -32,7 +32,9 @@ The documents below sit in the same folder as this file (the package's `docs/`, 
 
 Each has its own `llms.txt`.
 
-- **Devinno.Vision.UI** (`DvVisionView`): shows a result (image, overlays, judgment) on a Devinno.UI screen and lets the operator drag a ROI.
+- **Devinno.Vision.UI** (`VisionView` markup tag): shows a result (image, overlays, judgment) on a Devinno.UI screen and lets the operator drag a ROI.
+- **Devinno.Vision.WinForms** (`VisionViewControl`): the same view as a WinForms control, without Devinno.UI.
+- **Devinno.Vision.View** (`DvVisionView`): what a view shows; it comes with either of the two packages above.
 - **Devinno.Vision.FlashCap** (`FlashCapCamera`): USB (UVC) cameras.
 
 Devinno.Vision.Studio (the teaching tool that makes recipes) is an app, not a package: a zip from the releases of https://github.com/devinno-kr/Devinno.Vision (tags `studio-v…`), released separately from these packages. While it runs it serves its commands as MCP tools at `http://127.0.0.1:5199/mcp`; the `llms.txt` in the zip says how to connect.

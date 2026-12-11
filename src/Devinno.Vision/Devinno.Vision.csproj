@@ -9,7 +9,7 @@
     <WarningsAsErrors>$(WarningsAsErrors);CS1591;CS1573</WarningsAsErrors>
 
     <PackageId>Devinno.Vision</PackageId>
-    <Version>0.1.1</Version>
+    <Version>0.2.0</Version>
     <Authors>Devinno</Authors>
     <Company>Devinno</Company>
     <Description>Thin vision inspection framework over OpenCvSharp4 — images with automatic disposal and coordinate tracking, inspection jobs with steps, ROI, timeouts and uniform results, a camera interface, a small toolkit and recipes made in a teaching tool. The result view for Devinno.UI is Devinno.Vision.UI; USB cameras are Devinno.Vision.FlashCap.</Description>
@@ -33,10 +33,10 @@
     <PackageReference Include="Microsoft.ML.OnnxRuntime" Version="1.31.1" />
   </ItemGroup>
 
-  <!-- 화면(DvVisionView)은 Devinno.Vision.UI 패키지에 있다. 코어는 Devinno.UI 를 참조하지 않는다. -->
+  <!-- 화면(DvVisionView)은 Devinno.Vision.View 패키지에 있다 (Devinno.UI 용은 Devinno.Vision.UI, WinForms 용은 Devinno.Vision.WinForms). 코어는 화면 라이브러리를 참조하지 않는다. -->
   <ItemGroup>
     <InternalsVisibleTo Include="Devinno.Vision.Tests" />
-    <InternalsVisibleTo Include="Devinno.Vision.UI" />
+    <InternalsVisibleTo Include="Devinno.Vision.View" />
   </ItemGroup>
 
 </Project>

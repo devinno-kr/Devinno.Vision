@@ -20,7 +20,9 @@
 | 패키지 | 내용 |
 |---|---|
 | `Devinno.Vision` | 라이브러리: 이미지, 작업, 결과, 레시피, 툴킷, 카메라 인터페이스, 이미지 폴더 · RTSP 카메라 |
-| `Devinno.Vision.UI` | `DvVisionView`: [Devinno.UI](https://github.com/devinno-kr/Devinno.UI) 화면에 결과(이미지, 오버레이, 판정)를 보여 주고, 작업자가 ROI 를 끌어 고칠 수 있습니다 |
+| `Devinno.Vision.UI` | `VisionView` 마크업 태그: [Devinno.UI](https://github.com/devinno-kr/Devinno.UI) 화면에 결과(이미지, 오버레이, 판정)를 보여 주고, 작업자가 ROI 를 끌어 고칠 수 있습니다 |
+| `Devinno.Vision.WinForms` | `VisionViewControl`: 같은 화면을 WinForms 컨트롤로. Devinno.UI 가 필요 없습니다 |
+| `Devinno.Vision.View` | `DvVisionView`: 화면이 보여 줄 내용. 위 두 패키지에 딸려 옵니다 |
 | `Devinno.Vision.FlashCap` | `FlashCapCamera`: USB (UVC) 카메라. [FlashCap](https://github.com/kekyo/FlashCap) 기반 |
 
 Devinno.Vision.Studio 는 패키지가 아니라 앱입니다. 이 저장소에 있습니다 ([Studio](#studio) 참고).
@@ -31,7 +33,7 @@ Devinno.Vision.Studio 는 패키지가 아니라 앱입니다. 이 저장소에 
 
 ```xml
 <ItemGroup>
-  <PackageReference Include="Devinno.Vision" Version="0.1.1" />
+  <PackageReference Include="Devinno.Vision" Version="0.2.0" />
   <PackageReference Include="OpenCvSharp4.runtime.win" Version="4.13.0.20261107" />
 </ItemGroup>
 ```
@@ -143,7 +145,9 @@ Devinno.Vision 을 참조한 프로젝트를 빌드하면 패키지 문서와 �
 | 경로 | 내용 |
 |---|---|
 | `src/Devinno.Vision` | 코어 라이브러리 |
-| `src/Devinno.Vision.UI` | Devinno.UI 용 결과 화면 (`DvVisionView`) |
+| `src/Devinno.Vision.View` | 결과 화면의 공용 부분 (`DvVisionView`, 그리기) |
+| `src/Devinno.Vision.UI` | Devinno.UI 용 결과 화면 (`VisionView` 태그) |
+| `src/Devinno.Vision.WinForms` | WinForms 용 결과 화면 (`VisionViewControl`) |
 | `src/Devinno.Vision.FlashCap` | USB 카메라 드라이버 (`FlashCapCamera`) |
 | `src/Devinno.Vision.Studio` | 티칭 도구 (WinForms 호스트, Devinno.UI 화면, MCP 서버) |
 | `tests/` | 라이브러리와 Studio 의 xUnit 테스트 |

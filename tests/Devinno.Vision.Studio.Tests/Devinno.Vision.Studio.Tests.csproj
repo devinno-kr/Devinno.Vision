@@ -16,6 +16,8 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Devinno.Vision.Studio\Devinno.Vision.Studio.csproj" />
+    <!-- WinForms 컨트롤 (Studio 는 쓰지 않는다. 같은 Windows TFM 이라 여기서 시험한다) -->
+    <ProjectReference Include="..\..\src\Devinno.Vision.WinForms\Devinno.Vision.WinForms.csproj" />
   </ItemGroup>
 
   <ItemGroup>
