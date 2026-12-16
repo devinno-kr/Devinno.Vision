@@ -10,6 +10,7 @@
   "session.opened": "열림: {0} (검사 {1}개{2})",
   "session.opened.goodModel": ", 양품 모델",
   "session.unsaved": "저장하지 않은 변경이 있습니다: {0} — 먼저 저장하거나(save_project), 변경을 버리고 진행하세요 (discard_changes)",
+  "session.running": "실행 · 테스트가 끝난 뒤에 다시 하세요 — 지금 로직으로 이미지를 돌리는 중입니다",
   "session.saved": "저장됨: {0}",
   "session.cannotSave": "저장할 수 없습니다: {0}",
   "session.imageMissing": "이미지 파일이 없습니다: {0}",

@@ -61,6 +61,8 @@ public sealed partial class StudioSession
         {
             if (Unsaved(discardChanges) is { } refuse)
                 return refuse;
+            if (_runs > 0)
+                return CommandResult.Fail(Texts.T("session.running"));   // 도는 실행이 지금 프로젝트의 모델을 쓴다 (바꾸면 해제된다)
             VisionRecipe p;
             try
             {
@@ -87,6 +89,8 @@ public sealed partial class StudioSession
         {
             if (Unsaved(discardChanges) is { } refuse)
                 return refuse;
+            if (_runs > 0)
+                return CommandResult.Fail(Texts.T("session.running"));   // 도는 실행이 지금 프로젝트의 모델을 쓴다 (바꾸면 해제된다)
             VisionRecipe p;
             try
             {
@@ -362,21 +366,30 @@ public sealed partial class StudioSession
             if (TryCreateJob(p, out job) is { } error)
                 return Failed(error);
             job.ReasonSteps = ReasonRun.Always;   // 사유 검사의 값도 보이게 (판정은 그대로)
+            _runs++;
         }
-        VisionImage img;
         try
         {
-            img = VisionImage.Load(imagePath);
+            VisionImage img;
+            try
+            {
+                img = VisionImage.Load(imagePath);
+            }
+            catch (Exception ex)
+            {
+                return Failed(Texts.T("session.cannotReadImageFile", imagePath, ex.Message));
+            }
+            using (img)
+            {
+                using var r = await job.RunAsync(img).ConfigureAwait(false);
+                see?.Invoke(r);
+                return ToRunResult(r, see is null ? ResultRenderer.Render(r) : null);
+            }
         }
-        catch (Exception ex)
+        finally
         {
-            return Failed(Texts.T("session.cannotReadImageFile", imagePath, ex.Message));
-        }
-        using (img)
-        {
-            using var r = await job.RunAsync(img).ConfigureAwait(false);
-            see?.Invoke(r);
-            return ToRunResult(r, see is null ? ResultRenderer.Render(r) : null);
+            lock (_gate)
+                _runs--;
         }
     }
 
@@ -488,8 +501,18 @@ public sealed partial class StudioSession
             baseImage = p.BaseImagePath;
             var s = p.TestSets[setIndex];
             set = new TestSet { Folder = s.Folder, Rule = s.Rule, GoodLabel = s.GoodLabel };
+            _runs++;
         }
-        var report = await TestRunner.RunAsync(job, set, progress, ct, baseImage).ConfigureAwait(false);   // 프로젝트 안 폴더면 기준 이미지 사본은 뺀다
+        TestReport report;
+        try
+        {
+            report = await TestRunner.RunAsync(job, set, progress, ct, baseImage).ConfigureAwait(false);   // 프로젝트 안 폴더면 기준 이미지 사본은 뺀다
+        }
+        finally
+        {
+            lock (_gate)
+                _runs--;
+        }
         lock (_gate)
             _lastReport = report;
         ProjectChanged?.Invoke();   // 화면이 보고서를 다시 그리게
@@ -537,6 +560,7 @@ public sealed partial class StudioSession
 
     private long _revision;
     private bool _dirty;
+    private int _runs;   // 지금 도는 실행 · 폴더 테스트 (잠금 안에서)
 
     /// <summary>로직이 바뀔 때마다 1 씩 는다 (보여 주던 결과가 낡았는지 화면이 알 수 있게). 보고서만 바뀐 것은 세지 않는다.</summary>
     public long Revision { get { lock (_gate) return _revision; } }

@@ -10,6 +10,7 @@
   "session.opened": "Opened: {0} (checks: {1}{2})",
   "session.opened.goodModel": ", good-part model",
   "session.unsaved": "There are unsaved changes: {0} — save first (save_project), or discard the changes and continue (discard_changes)",
+  "session.running": "Try again when the run or test has finished — the current logic is running on images",
   "session.saved": "Saved: {0}",
   "session.cannotSave": "Cannot save: {0}",
   "session.imageMissing": "Image file not found: {0}",

@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Hosting.Server;
 using Microsoft.AspNetCore.Hosting.Server.Features;
+using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 using ModelContextProtocol.AspNetCore;
@@ -44,6 +45,17 @@ public sealed class McpHost : IAsyncDisposable
             builder.Services.AddSingleton(tool);
 
         var app = builder.Build();
+        // DNS rebinding 막기: 웹 페이지가 자기 도메인을 127.0.0.1 로 바꿔 부르면 Host(와 Origin)가 그 도메인이다 → 거절
+        app.Use(async (ctx, next) =>
+        {
+            var origin = ctx.Request.Headers.Origin.ToString();
+            if (!IsLocal(ctx.Request.Host.Host) || (origin.Length > 0 && !(Uri.TryCreate(origin, UriKind.Absolute, out var o) && IsLocal(o.Host))))
+            {
+                ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return;
+            }
+            await next(ctx).ConfigureAwait(false);
+        });
         app.MapMcp("/mcp");
         try
         {
@@ -57,6 +69,8 @@ public sealed class McpHost : IAsyncDisposable
         var address = app.Services.GetRequiredService<IServer>().Features.Get<IServerAddressesFeature>()!.Addresses.First();
         return new McpHost(app, new Uri(new Uri(address.Replace("[::1]", "127.0.0.1")), "/mcp"));
     }
+
+    private static bool IsLocal(string host) => host is "127.0.0.1" or "[::1]" || host.Equals("localhost", StringComparison.OrdinalIgnoreCase);
 
     public async ValueTask DisposeAsync()
     {

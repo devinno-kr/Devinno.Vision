@@ -196,4 +196,44 @@ public class TestRunnerTests
         Assert.DoesNotContain(s.TestImages(0), i => string.Equals(i.File, s.BaseImageFile, StringComparison.OrdinalIgnoreCase));
         Assert.False(s.AddTestSet(Path.Combine(project, "models"), LabelRule.FileName).Ok);
     }
+
+    // 첫 장을 끝낸 뒤 풀어 줄 때까지 테스트를 붙잡는다 (Report 는 테스트 스레드에서 바로 불린다)
+    private sealed class Hold : IProgress<int>
+    {
+        public readonly ManualResetEventSlim Reached = new();
+        public readonly ManualResetEventSlim Release = new();
+
+        public void Report(int value)
+        {
+            Reached.Set();
+            Release.Wait(TimeSpan.FromSeconds(30));
+        }
+    }
+
+    [Fact]
+    public async Task Project_cannot_be_replaced_while_a_test_runs()
+    {
+        using var dir = new TempDir();
+        var images = dir.Sub("images");
+        WritePng(Path.Combine(images, "01_good.png"), 200);
+        WritePng(Path.Combine(images, "02_good.png"), 200);
+        var s = BrightLogic(dir, Path.Combine(images, "01_good.png"));
+        Assert.True(s.SaveProject().Ok);
+        Assert.True(s.AddTestSet(images, LabelRule.FileName).Ok);
+        var project = s.Project;
+
+        var hold = new Hold();
+        var run = s.RunTestAsync(0, hold);
+        Assert.True(hold.Reached.Wait(TimeSpan.FromSeconds(30)));
+        var created = s.NewProject(dir.Sub("other"), "other", discardChanges: true);
+        var opened = s.OpenProject(project!.Folder, discardChanges: true);
+        hold.Release.Set();
+        var report = await run;
+
+        Assert.False(created.Ok);
+        Assert.False(opened.Ok);
+        Assert.Same(project, s.Project);   // 도는 테스트의 모델이 해제되지 않았다
+        Assert.True(report.Ok, report.Message);
+        Assert.True(s.NewProject(dir.Sub("other"), "other", discardChanges: true).Ok, "테스트가 끝나면 다시 된다");
+    }
 }

@@ -153,6 +153,30 @@ public class McpTests
         await Assert.ThrowsAnyAsync<IOException>(() => McpHost.StartAsync(new StudioSession(), first.Endpoint.Port));
     }
 
+    [Theory]
+    [InlineData("evil.example", null, true)]                      // DNS rebinding: 남의 도메인이 127.0.0.1 을 가리킨다
+    [InlineData(null, "http://evil.example", true)]               // 웹 페이지에서 온 요청
+    [InlineData("localhost", "http://localhost:3000", false)]
+    [InlineData(null, null, false)]                               // 일반 MCP 클라이언트 (Origin 없음)
+    public async Task Only_local_hosts_and_origins_are_served(string? host, string? origin, bool refused)
+    {
+        await using var server = await McpHost.StartAsync(new StudioSession(), port: 0);
+        using var http = new HttpClient();
+        using var request = new HttpRequestMessage(HttpMethod.Post, server.Endpoint)
+        {
+            Content = new StringContent("""{"jsonrpc":"2.0","id":1,"method":"ping"}""", System.Text.Encoding.UTF8, "application/json"),
+        };
+        request.Headers.Accept.ParseAdd("application/json, text/event-stream");
+        if (host is not null)
+            request.Headers.Host = $"{host}:{server.Endpoint.Port}";
+        if (origin is not null)
+            request.Headers.Add("Origin", origin);
+
+        using var response = await http.SendAsync(request);
+
+        Assert.Equal(refused, response.StatusCode == System.Net.HttpStatusCode.Forbidden);
+    }
+
     [Fact]
     public async Task Open_with_unsaved_changes_needs_save_or_discard()
     {
