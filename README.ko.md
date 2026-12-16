@@ -113,7 +113,7 @@ Devinno.Vision.Studio 는 티칭 도구입니다. 코드를 쓰지 않고 검사
 - **MCP**: 모든 명령이 MCP 도구이기도 합니다. Studio 가 떠 있는 동안 `http://127.0.0.1:5199/mcp` (이 PC 에서만) 로 열리므로, AI 도구가 검사를 만들고 테스트하고 결과 이미지를 볼 수 있습니다.
 - 화면은 한국어 또는 영어입니다.
 
-[릴리스](https://github.com/devinno-kr/Devinno.Vision/releases)(태그 `studio-v…`, Windows x64)에서 zip 을 받아 풀고 `Devinno.Vision.Studio.exe` 를 실행합니다. .NET 9 SDK, 또는 .NET 9 Desktop Runtime 과 ASP.NET Core Runtime 9 가 있어야 합니다. zip 에는 AI 도구용 `llms.txt`(MCP 로 연결하는 방법)가 들어 있습니다. 저장소에서 바로 실행할 수도 있습니다:
+[릴리스](https://github.com/devinno-kr/Devinno.Vision/releases)(태그 `studio-v…`, Windows x64)에서 zip 을 받아 풀고 `Devinno.Vision.Studio.exe` 를 실행합니다. .NET 10 SDK, 또는 .NET 10 Desktop Runtime 과 ASP.NET Core Runtime 10 이 있어야 합니다. zip 에는 AI 도구용 `llms.txt`(MCP 로 연결하는 방법)가 들어 있습니다. 저장소에서 바로 실행할 수도 있습니다:
 
 ```
 dotnet run --project src/Devinno.Vision.Studio

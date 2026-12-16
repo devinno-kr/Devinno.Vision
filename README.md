@@ -113,7 +113,7 @@ The part in the screenshots is a synthetic sample (a generated stamped plate), n
 - **MCP**: every command is also an MCP tool, at `http://127.0.0.1:5199/mcp` (this PC only) while Studio runs. An AI tool can build and test an inspection and look at the result images.
 - The screen is in Korean or English.
 
-Download the zip from the [releases](https://github.com/devinno-kr/Devinno.Vision/releases) (tags `studio-v…`; Windows x64), unzip it and run `Devinno.Vision.Studio.exe`. It needs the .NET 9 SDK, or the .NET 9 Desktop Runtime and the ASP.NET Core Runtime 9. The zip has an `llms.txt` for AI tools (how to connect over MCP). Or run it from the repository:
+Download the zip from the [releases](https://github.com/devinno-kr/Devinno.Vision/releases) (tags `studio-v…`; Windows x64), unzip it and run `Devinno.Vision.Studio.exe`. It needs the .NET 10 SDK, or the .NET 10 Desktop Runtime and the ASP.NET Core Runtime 10. The zip has an `llms.txt` for AI tools (how to connect over MCP). Or run it from the repository:
 
 ```
 dotnet run --project src/Devinno.Vision.Studio

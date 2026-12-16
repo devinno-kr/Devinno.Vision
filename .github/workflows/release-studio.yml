@@ -1,5 +1,5 @@
 # 태그(studio-v1.2.3)를 올리면 테스트 → Studio 를 그 버전으로 publish(win-x64) → zip 을 GitHub Release 에 올린다.
-# .NET 런타임은 넣지 않는다 (zip 크기) — 쓰는 PC 에 .NET 9 SDK, 또는 .NET 9 Desktop Runtime + ASP.NET Core Runtime 이 있어야 한다.
+# .NET 런타임은 넣지 않는다 (zip 크기) — 쓰는 PC 에 .NET 10 SDK, 또는 .NET 10 Desktop Runtime + ASP.NET Core Runtime 이 있어야 한다.
 # NuGet 패키지는 다른 태그(v1.2.3)로 따로 나간다 — publish-nuget.yml. 두 버전은 서로 묶이지 않는다: 둘 사이의 약속은 레시피 FormatVersion 이다.
 # zip 에 들어가지 않는 것(저장소에 없다): 양품 모델의 특징 모델(models/features.onnx), MediaMTX(tools/mediamtx/), ffmpeg. 없어도 Studio 는 뜨고, 그 기능을 쓸 때 받는 방법을 알려 준다.
 name: Release Studio
@@ -70,6 +70,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           $lib = ([xml](Get-Content src/Devinno.Vision/Devinno.Vision.csproj)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
-          $notes = "Devinno Vision Studio $env:VERSION (Windows x64).`n`nNeeds the .NET 9 SDK, or the .NET 9 Desktop Runtime and the ASP.NET Core Runtime 9. Built with the Devinno.Vision library $lib. Unzip and run Devinno.Vision.Studio.exe. For AI tools: llms.txt in the zip."
+          $notes = "Devinno Vision Studio $env:VERSION (Windows x64).`n`nNeeds the .NET 10 SDK, or the .NET 10 Desktop Runtime and the ASP.NET Core Runtime 10. Built with the Devinno.Vision library $lib. Unzip and run Devinno.Vision.Studio.exe. For AI tools: llms.txt in the zip."
           gh release create "${{ github.ref_name }}" "DevinnoVisionStudio-$env:VERSION-win-x64.zip" --title "Devinno Vision Studio $env:VERSION" --notes $notes
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
