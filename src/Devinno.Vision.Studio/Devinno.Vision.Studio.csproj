@@ -8,6 +8,8 @@
     <Nullable>enable</Nullable>
     <RootNamespace>Devinno.Vision.Studio</RootNamespace>
     <IsPackable>false</IsPackable>
+    <!-- 상단 바 로고(.brand: primary 둥근 사각형 + fa-eye)와 같은 그림 -->
+    <ApplicationIcon>studio.ico</ApplicationIcon>
     <!-- Studio 의 버전은 라이브러리(NuGet)와 따로 간다. 릴리스 워크플로(release-studio.yml)가 태그 studio-v1.2.3 에서 StudioVersion 을 넘긴다 -->
     <Version>0.1.0</Version>
     <Version Condition="'$(StudioVersion)' != ''">$(StudioVersion)</Version>

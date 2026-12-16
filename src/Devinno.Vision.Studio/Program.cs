@@ -80,6 +80,7 @@ internal static class Program
         Texts.UseSettings(Texts.DefaultSettingsFile);   // 지난번에 고른 언어로 시작한다
         var session = new StudioSession();
         using var form = new StudioForm { Text = "Devinno Vision Studio", ClientSize = new Size(1280, 800), StartPosition = FormStartPosition.CenterScreen };
+        form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); // 제목 표시줄은 ApplicationIcon 을 따라가지 않는다
         var app = StudioApp.Create(session, new WinFormsDialogs(form));
         form.App = app;
         form.FormClosing += (_, e) =>
