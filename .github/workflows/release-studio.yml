@@ -19,7 +19,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: |   # 10 = Studio(net10.0-windows) 빌드, 9 = 라이브러리 테스트(net9.0) 실행
+            9.0.x
+            10.0.x
 
       - name: Version from tag
         shell: pwsh

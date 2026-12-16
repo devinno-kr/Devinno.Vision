@@ -12,7 +12,7 @@ on:
 
 jobs:
   publish:
-    runs-on: windows-latest   # Studio(net9.0-windows) 와 OpenCvSharp4.runtime.win 때문에 Windows
+    runs-on: windows-latest   # Studio(net10.0-windows) 와 OpenCvSharp4.runtime.win 때문에 Windows
     permissions:
       contents: read
       id-token: write         # GitHub OIDC 토큰 — nuget.org 임시 키로 바꾼다
@@ -21,7 +21,9 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: |   # 10 = Studio(net10.0-windows) 빌드, 9 = 라이브러리 테스트(net9.0) 실행
+            9.0.x
+            10.0.x
 
       - name: Version from tag
         shell: pwsh
