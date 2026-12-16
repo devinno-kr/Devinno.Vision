@@ -5,6 +5,7 @@ using Devinno.Vision.Recipes;
 using Devinno.Vision.Studio.Session;
 using Devinno.Vision.Studio.Ui;
 using SkiaSharp;
+using StatusBar = Devinno.Vision.Studio.Ui.StatusBar;
 
 namespace Devinno.Vision.Studio.Tests;
 

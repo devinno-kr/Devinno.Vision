@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using Devinno.Vision.Studio.Session;
 using Devinno.Vision.Studio.Ui;
 using Xunit;
+using StatusBar = Devinno.Vision.Studio.Ui.StatusBar;
 
 namespace Devinno.Vision.Studio.Tests;
 

@@ -7,6 +7,8 @@ using Devinno.Vision.Studio.Mcp;
 using Devinno.Vision.Studio.Session;
 using Devinno.Vision.Studio.Ui;
 using Devinno.Vision.UI;
+using OpenTK.Core;
+using StatusBar = Devinno.Vision.Studio.Ui.StatusBar;
 
 namespace Devinno.Vision.Studio;
 
@@ -83,6 +85,9 @@ internal static class Program
         form.Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); // 제목 표시줄은 ApplicationIcon 을 따라가지 않는다
         var app = StudioApp.Create(session, new WinFormsDialogs(form));
         form.App = app;
+        form.FormCaptionBackColor = Color.FromArgb(30, 41, 59);
+        
+        form.MinimumSize = new Size(1440, 800);
         form.FormClosing += (_, e) =>
         {
             e.Cancel = !StudioApp.CanClose(session, () =>
